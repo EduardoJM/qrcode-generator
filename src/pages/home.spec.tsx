@@ -8,19 +8,14 @@ describe("HomePage", () => {
 
     expect(screen.queryByRole("navigation")).toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: "Novo QRCode" }),
+      screen.queryByRole("link", { name: "new-qrcode" }),
     ).toBeInTheDocument();
   });
 
   test("should render header", () => {
     render(<HomePage />);
 
-    expect(
-      screen.queryByText("Crie e Personalize QR Codes em segundos"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText("Gratuíto, sem limite de duração, sem pegadinhas!"),
-    ).toBeInTheDocument();
+    expect(screen.queryByText("brand.subtitle")).toBeInTheDocument();
   });
 
   test("should render tabs", () => {
@@ -33,12 +28,8 @@ describe("HomePage", () => {
   test("should first tab active by default", async () => {
     render(<HomePage />);
 
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toBeVisible();
+    expect(screen.queryByLabelText("value.label")).toBeInTheDocument();
+    expect(screen.queryByLabelText("value.label")).toBeVisible();
     expect(screen.queryByTestId("bg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("fg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("frame-picker")).not.toBeInTheDocument();
@@ -66,9 +57,7 @@ describe("HomePage", () => {
     const tab3 = screen.getAllByRole("tab")[2];
     await userEvent.click(tab3);
 
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("value.label")).not.toBeInTheDocument();
     expect(screen.queryByTestId("bg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("fg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("frame-picker")).toBeInTheDocument();
@@ -83,12 +72,8 @@ describe("HomePage", () => {
     await userEvent.click(tab3);
     await userEvent.click(tab1);
 
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toBeVisible();
+    expect(screen.queryByLabelText("value.label")).toBeInTheDocument();
+    expect(screen.queryByLabelText("value.label")).toBeVisible();
     expect(screen.queryByTestId("bg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("fg-color")).not.toBeInTheDocument();
     expect(screen.queryByTestId("frame-picker")).not.toBeInTheDocument();
@@ -98,7 +83,7 @@ describe("HomePage", () => {
     render(<HomePage />);
 
     expect(
-      screen.queryByRole("heading", { name: "Perguntas Frequentes" }),
+      screen.queryByRole("heading", { name: "title" }),
     ).toBeInTheDocument();
   });
 });

@@ -6,13 +6,15 @@ import {
 } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import { QrCode } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const ValueInput = () => {
   const { value, setValue } = useQRCode();
+  const { t } = useTranslation("generator");
 
   return (
     <div>
-      <Label htmlFor="value-input">Link do Site / Texto do QRCode</Label>
+      <Label htmlFor="value-input">{t("value.label")}</Label>
       <InputGroup>
         <InputGroupAddon>
           <QrCode data-testid="qrcode-icon" />
@@ -22,7 +24,7 @@ export const ValueInput = () => {
           id="value-input"
           onChange={(e) => setValue(e.target.value)}
           autoComplete="off"
-          placeholder="URL ou Texto para o QRCode..."
+          placeholder={t("value.placeholder")}
         />
       </InputGroup>
     </div>

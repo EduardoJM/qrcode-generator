@@ -1,6 +1,9 @@
 import { QrCode } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export const NavBar = () => {
+  const { t } = useTranslation("navbar");
+
   return (
     <nav className="bg-primary text-primary-foreground">
       <div className="px-2 md:px-8 xl:px-40 2xl:px-80 py-5 flex flex-row items-center gap-5">
@@ -13,7 +16,7 @@ export const NavBar = () => {
               className="block text-center sm:text-left text-lg font-medium"
               href="#"
             >
-              Início
+              {t("home")}
             </a>
           </li>
           <li>
@@ -21,7 +24,7 @@ export const NavBar = () => {
               className="block text-center sm:text-left text-lg font-medium"
               href="#gerar-qrcode"
             >
-              Novo QRCode
+              {t("new-qrcode")}
             </a>
           </li>
           <li>
@@ -29,7 +32,7 @@ export const NavBar = () => {
               className="block text-center sm:text-left text-lg font-medium"
               href="#faq"
             >
-              Perguntas Frequentes
+              {t("faq")}
             </a>
           </li>
         </ul>

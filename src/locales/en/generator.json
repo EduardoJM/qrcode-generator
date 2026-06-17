@@ -1,0 +1,12 @@
+{
+  "color": {
+    "bg": "Background Color",
+    "fg": "QR Code Color"
+  },
+  "copy": "Copy",
+  "download": "Download",
+  "value": {
+    "label": "Site URL / QRCode Text",
+    "placeholder": "QRCode URL or Text..."
+  }
+}
