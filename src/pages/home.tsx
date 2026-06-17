@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Frame, Palette, QrCode } from "lucide-react";
 import { QRCode } from "@/components/qrcode-generator/qrcode";
 import { FramesPicker } from "@/components/qrcode-generator/frames-picker";
@@ -11,6 +12,8 @@ import { NavBar } from "@/components/navbar";
 import { Faq } from "@/components/faq";
 
 function HomePage() {
+  const { t } = useTranslation("home");
+
   return (
     <>
       <NavBar />
@@ -19,11 +22,11 @@ function HomePage() {
         <div className="flex flex-col md:flex-row items-stretch">
           <div className="flex-1 flex flex-col justify-center px-2 lg:px-0 md:ps-8 lg:ps-8 xl:ps-40 2xl:ps-80 py-20 lg:py-0">
             <h1 className="text-center md:text-left text-4xl xl:text-6xl font-bold text-white mb-4">
-              Crie e Personalize
-              <br /> QR Codes em segundos
+              {t("brand.title.line1")}
+              <br /> {t("brand.title.line2")}
             </h1>
             <h2 className="text-center md:text-left text-white text-xl xl:text-2xl">
-              Gratuíto, sem limite de duração, sem pegadinhas!
+              {t("brand.subtitle")}
             </h2>
           </div>
           <div className="flex flex-col items-end lg:pe-60">
@@ -53,15 +56,15 @@ function HomePage() {
                     >
                       <TabsTrigger value="url" className="text-xl">
                         <QrCode className="size-5" />
-                        Dados
+                        {t("data")}
                       </TabsTrigger>
                       <TabsTrigger value="color" className="text-xl">
                         <Palette className="size-5" />
-                        Cores
+                        {t("colors")}
                       </TabsTrigger>
                       <TabsTrigger value="frame" className="text-xl">
                         <Frame className="size-5" />
-                        Moldura
+                        {t("frames")}
                       </TabsTrigger>
                     </TabsList>
                     <TabsContent value="url" className="py-5">

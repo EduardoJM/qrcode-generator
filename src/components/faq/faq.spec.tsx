@@ -6,30 +6,20 @@ describe("Faq", () => {
     render(<Faq />);
 
     expect(
-      screen.queryByRole("heading", { name: "Perguntas Frequentes" }),
+      screen.queryByRole("heading", { name: "title" }),
     ).toBeInTheDocument();
   });
 
   test("should render titles and contents", () => {
     render(<Faq />);
 
-    expect(screen.queryByText(/^Gratuíto$/i)).toBeInTheDocument();
-    expect(
-      screen.queryByText("Todo o serviço nesse site é gratuíto e sempre será."),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/^free.title$/i)).toBeInTheDocument();
+    expect(screen.queryByText("free.description")).toBeInTheDocument();
 
-    expect(screen.queryByText(/^Tempo de duração$/i)).toBeInTheDocument();
-    expect(
-      screen.queryByText(
-        "Os QR Codes gerados não expiram. Você gera uma vez e pode utilizar a imagem para sempre.",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/^expiration.title$/i)).toBeInTheDocument();
+    expect(screen.queryByText("expiration.description")).toBeInTheDocument();
 
-    expect(screen.queryByText(/^Código aberto$/i)).toBeInTheDocument();
-    expect(
-      screen.queryByText(
-        "O código-fonte desse site é aberto e disponível no GitHub.",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/^open.title$/i)).toBeInTheDocument();
+    expect(screen.queryByText("open.description")).toBeInTheDocument();
   });
 });

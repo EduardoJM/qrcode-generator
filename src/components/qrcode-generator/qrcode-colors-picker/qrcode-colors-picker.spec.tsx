@@ -21,8 +21,8 @@ describe("QRCodeColorsPicker", () => {
     });
 
     expect(screen.queryAllByRole("button")).toHaveLength(2);
-    expect(screen.queryByText("Cor de Fundo")).toBeInTheDocument();
-    expect(screen.queryByText("Cor do QRCode")).toBeInTheDocument();
+    expect(screen.queryByText("color.bg")).toBeInTheDocument();
+    expect(screen.queryByText("color.fg")).toBeInTheDocument();
     expect(screen.queryByTestId("bg-color")).toBeInTheDocument();
     expect(screen.queryByTestId("fg-color")).toBeInTheDocument();
     expect(screen.queryByTestId("bg-preview")).toBeInTheDocument();

@@ -1,11 +1,13 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error
-import React from "react";
+import React, { Suspense } from "react";
 import fs from "node:fs";
 import { SitemapStream, streamToPromise } from "sitemap";
 import { Readable } from "stream";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
+import { I18nextProvider } from "react-i18next";
+import i18n from "@/lib/i18n";
 
 const vite = await createServer({
   server: { middlewareMode: true },
@@ -25,7 +27,13 @@ const pages = [
 
 async function render(template: string, path: string, title: string) {
   const { default: AppComponent } = await vite.ssrLoadModule(path);
-  const html = renderToString(<AppComponent />);
+  const html = renderToString(
+    <Suspense fallback={<></>}>
+      <I18nextProvider i18n={i18n}>
+        <AppComponent />
+      </I18nextProvider>
+    </Suspense>,
+  );
   return template
     .replace("<!--ssg-outlet-->", html)
     .replace(/<title>.*<\/title>/, `<title>${title}</title>`)

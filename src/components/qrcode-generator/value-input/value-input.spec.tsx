@@ -15,9 +15,7 @@ describe("ValueInput", () => {
       wrapper: ({ children }) => <QRCodeProvider>{children}</QRCodeProvider>,
     });
 
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toBeInTheDocument();
+    expect(screen.queryByLabelText("value.label")).toBeInTheDocument();
   });
 
   test("should render a icon", () => {
@@ -36,9 +34,7 @@ describe("ValueInput", () => {
     const icon = screen.getByTestId("qrcode-icon");
     await userEvent.click(icon);
 
-    expect(
-      screen.queryByLabelText("Link do Site / Texto do QRCode"),
-    ).toHaveFocus();
+    expect(screen.queryByLabelText("value.label")).toHaveFocus();
   });
 
   test("should change value on context", async () => {
@@ -52,7 +48,7 @@ describe("ValueInput", () => {
     });
     const inputText = "my any text here";
 
-    const input = screen.getByLabelText("Link do Site / Texto do QRCode");
+    const input = screen.getByLabelText("value.label");
     await userEvent.type(input, inputText);
 
     expect(screen.getByTestId("value").textContent).toEqual(inputText);

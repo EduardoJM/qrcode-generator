@@ -1,0 +1,15 @@
+{
+  "expiration": {
+    "description": "Os QR Codes gerados não expiram. Você gera uma vez e pode utilizar a imagem para sempre.",
+    "title": "Tempo de duração"
+  },
+  "free": {
+    "description": "Todo o serviço nesse site é gratuíto e sempre será.",
+    "title": "Gratuíto"
+  },
+  "open": {
+    "description": "O código-fonte desse site é aberto e disponível no GitHub.",
+    "title": "Código aberto"
+  },
+  "title": "Perguntas Frequentes"
+}
