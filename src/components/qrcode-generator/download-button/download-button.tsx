@@ -12,7 +12,7 @@ export const DownloadButton = () => {
       return;
     }
 
-    const dataUrl = await toPng(el, {});
+    const dataUrl = await toPng(el, { pixelRatio: 4 });
 
     const link = document.createElement("a");
     link.download = "qrcode.png";

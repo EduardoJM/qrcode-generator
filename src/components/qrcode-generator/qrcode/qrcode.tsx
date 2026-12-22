@@ -24,6 +24,7 @@ export const QRCode = () => {
               value={value}
               bgColor={background}
               fgColor={foreground}
+              marginSize={4}
             />
           </Frame>
         </div>

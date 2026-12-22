@@ -23,7 +23,7 @@ export const CopyButton = () => {
     if (!el) {
       return;
     }
-    const dataUrl = await toPng(el, {});
+    const dataUrl = await toPng(el, { pixelRatio: 4 });
 
     navigator.clipboard.write([
       new ClipboardItem({
