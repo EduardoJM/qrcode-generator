@@ -1,11 +1,10 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import React from "react";
 import fs from "node:fs";
+import { createElement } from "react";
 import { SitemapStream, streamToPromise } from "sitemap";
 import { Readable } from "stream";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
+import { injectPage } from "./inject-page";
 
 const vite = await createServer({
   server: { middlewareMode: true },
@@ -25,18 +24,19 @@ const pages = [
 
 async function render(template: string, path: string, title: string) {
   const { default: AppComponent } = await vite.ssrLoadModule(path);
-  const html = renderToString(<AppComponent />);
-  return template
-    .replace("<!--ssg-outlet-->", html)
-    .replace(/<title>.*<\/title>/, `<title>${title}</title>`)
-    .replace(
-      /<meta property="og:title" content=".*" \/>/,
-      `<meta property="og:title" content="${title}" />`,
-    );
+  return injectPage(
+    template,
+    renderToString(createElement(AppComponent)),
+    title,
+  );
 }
 
 async function generateSitemap() {
-  const stream = new SitemapStream({ hostname: vite.config.env.VITE_HOME_URL });
+  const hostname = vite.config.env.VITE_HOME_URL;
+  if (!hostname) {
+    throw new Error("VITE_HOME_URL is not defined");
+  }
+  const stream = new SitemapStream({ hostname });
   const xml = await streamToPromise(Readable.from(pages).pipe(stream)).then(
     (data) => data.toString(),
   );
@@ -52,7 +52,13 @@ async function main() {
 
     fs.writeFileSync(dest, pageHtml);
   }
-  await vite.close();
 }
 
-main();
+try {
+  await main();
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  await vite.close();
+}
