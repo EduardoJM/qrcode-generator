@@ -3,7 +3,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { SketchPicker } from "react-color";
+import { HexColorInput, HexColorPicker } from "react-colorful";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useId } from "react";
@@ -22,6 +22,7 @@ export const ColorPicker = ({
   testIdPrefix,
 }: ColorPickerProps) => {
   const id = useId();
+  const handleChange = (value: string) => onChange(value.toLowerCase());
 
   return (
     <div className="flex flex-col items-stretch">
@@ -45,10 +46,14 @@ export const ColorPicker = ({
             {color}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="bg-[transparent] shadow-none border-0 ring-0 w-auto">
-          <SketchPicker
+        <PopoverContent className="w-auto flex flex-col gap-2">
+          <HexColorPicker color={color} onChange={handleChange} />
+          <HexColorInput
+            className="border rounded-md px-2 py-1 uppercase"
+            aria-label="hex"
+            prefixed
             color={color}
-            onChange={(color) => onChange(color.hex)}
+            onChange={handleChange}
           />
         </PopoverContent>
       </Popover>
