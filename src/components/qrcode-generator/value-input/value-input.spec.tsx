@@ -57,4 +57,14 @@ describe("ValueInput", () => {
 
     expect(screen.getByTestId("value").textContent).toEqual(inputText);
   });
+
+  test("should limit the input length to QR Code capacity", () => {
+    render(<ValueInput />, {
+      wrapper: ({ children }) => <QRCodeProvider>{children}</QRCodeProvider>,
+    });
+
+    expect(
+      screen.getByLabelText("Link do Site / Texto do QRCode"),
+    ).toHaveAttribute("maxLength", "2953");
+  });
 });

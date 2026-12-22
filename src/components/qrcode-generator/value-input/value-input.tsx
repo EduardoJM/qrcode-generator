@@ -7,6 +7,9 @@ import {
 import { Label } from "@/components/ui/label";
 import { QrCode } from "lucide-react";
 
+// QR Code capacity in byte mode with error correction level L.
+const MAX_LENGTH = 2953;
+
 export const ValueInput = () => {
   const { value, setValue } = useQRCode();
 
@@ -22,6 +25,7 @@ export const ValueInput = () => {
           id="value-input"
           onChange={(e) => setValue(e.target.value)}
           autoComplete="off"
+          maxLength={MAX_LENGTH}
           placeholder="URL ou Texto para o QRCode..."
         />
       </InputGroup>
