@@ -1,41 +1,32 @@
 import { Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toPng } from "html-to-image";
 import { useQRCode } from "@/context/qrcode-context";
+import { qrcodeToBlob } from "@/components/qrcode-generator/qrcode";
+import { useActionStatus } from "@/components/qrcode-generator/use-action-status";
 
-function dataURLtoBlob(dataURL: string) {
-  const byteString = atob(dataURL.split(",")[1]);
-  const arrayBuffer = new ArrayBuffer(byteString.length);
-  const intArray = new Uint8Array(arrayBuffer);
-
-  for (let i = 0; i < byteString.length; i++) {
-    intArray[i] = byteString.charCodeAt(i);
-  }
-
-  return new Blob([arrayBuffer], { type: "image/png" });
-}
+const labels = {
+  idle: "Copiar",
+  success: "Copiado!",
+  error: "Erro ao copiar",
+};
 
 export const CopyButton = () => {
   const { value } = useQRCode();
+  const { status, run } = useActionStatus();
 
-  const handleCopy = async () => {
-    const el = document.getElementById("qrcode");
-    if (!el) {
-      return;
-    }
-    const dataUrl = await toPng(el, { pixelRatio: 4 });
-
-    navigator.clipboard.write([
-      new ClipboardItem({
-        "image/png": dataURLtoBlob(dataUrl),
-      }),
-    ]);
-  };
+  // The blob promise goes straight into ClipboardItem: awaiting it before
+  // clipboard.write makes Safari lose the user gesture.
+  const handleCopy = () =>
+    run(() =>
+      navigator.clipboard.write([
+        new ClipboardItem({ "image/png": qrcodeToBlob() }),
+      ]),
+    );
 
   return (
     <Button type="button" size="lg" onClick={handleCopy} disabled={!value}>
       <Copy />
-      Copiar
+      {labels[status]}
     </Button>
   );
 };

@@ -1,29 +1,31 @@
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toPng } from "html-to-image";
 import { useQRCode } from "@/context/qrcode-context";
+import { qrcodeToPng } from "@/components/qrcode-generator/qrcode";
+import { useActionStatus } from "@/components/qrcode-generator/use-action-status";
+
+const labels = {
+  idle: "Baixar",
+  success: "Baixado!",
+  error: "Erro ao baixar",
+};
 
 export const DownloadButton = () => {
   const { value } = useQRCode();
+  const { status, run } = useActionStatus();
 
-  const handleDownload = async () => {
-    const el = document.getElementById("qrcode");
-    if (!el) {
-      return;
-    }
-
-    const dataUrl = await toPng(el, { pixelRatio: 4 });
-
-    const link = document.createElement("a");
-    link.download = "qrcode.png";
-    link.href = dataUrl;
-    link.click();
-  };
+  const handleDownload = () =>
+    run(async () => {
+      const link = document.createElement("a");
+      link.download = "qrcode.png";
+      link.href = await qrcodeToPng();
+      link.click();
+    });
 
   return (
     <Button type="button" size="lg" onClick={handleDownload} disabled={!value}>
       <Download />
-      Baixar
+      {labels[status]}
     </Button>
   );
 };
