@@ -25,7 +25,7 @@ export type QRCodeContextValue = Pick<
   setValue: Dispatch<SetStateAction<string>>;
 };
 
-const QRCodeContext = createContext({} as QRCodeContextValue);
+const QRCodeContext = createContext<QRCodeContextValue | null>(null);
 
 export const QRCodeProvider = ({ children }: PropsWithChildren) => {
   const [value, setValue] = useState("");
@@ -52,4 +52,10 @@ export const QRCodeProvider = ({ children }: PropsWithChildren) => {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useQRCode = () => useContext(QRCodeContext);
+export const useQRCode = () => {
+  const context = useContext(QRCodeContext);
+  if (!context) {
+    throw new Error("useQRCode must be used within a QRCodeProvider");
+  }
+  return context;
+};

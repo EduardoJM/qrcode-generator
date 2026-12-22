@@ -6,7 +6,7 @@ import {
 import { SketchPicker } from "react-color";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useId } from "react";
 
 export interface ColorPickerProps {
   label: string;
@@ -21,19 +21,17 @@ export const ColorPicker = ({
   onChange,
   testIdPrefix,
 }: ColorPickerProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const id = useId();
 
   return (
     <div className="flex flex-col items-stretch">
-      <Label
-        className="flex flex-col items-stretch"
-        onClick={() => setIsOpen(true)}
-      >
+      <Label className="flex flex-col items-stretch" htmlFor={id}>
         {label}
       </Label>
-      <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <Popover>
         <PopoverTrigger asChild>
           <Button
+            id={id}
             type="button"
             variant="outline"
             className="justify-start cursor-pointer"
