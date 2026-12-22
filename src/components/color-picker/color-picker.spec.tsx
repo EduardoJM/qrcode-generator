@@ -55,4 +55,19 @@ describe("ColorPicker", () => {
 
     expect(onChange).toHaveBeenLastCalledWith("#2200ff");
   });
+
+  test("should label the button for assistive technologies", () => {
+    render(
+      <ColorPicker
+        color="#ffffff"
+        label="My Label"
+        onChange={() => {}}
+        testIdPrefix="picker"
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "My Label" })).toBe(
+      screen.getByTestId("picker-color"),
+    );
+  });
 });
