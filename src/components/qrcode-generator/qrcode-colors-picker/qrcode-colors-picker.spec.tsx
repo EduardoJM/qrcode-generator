@@ -90,4 +90,45 @@ describe("QRCodeColorsPicker", () => {
 
     expect(screen.getByTestId("fg")).toHaveTextContent("#2200ff");
   });
+
+  const setHex = async (testId: string, hex: string) => {
+    await userEvent.click(screen.getByTestId(testId));
+    const hexInput = screen.getByLabelText("hex");
+    await userEvent.clear(hexInput);
+    await userEvent.type(hexInput, hex);
+    await userEvent.keyboard("{Escape}");
+  };
+
+  test("should not warn with the default colors", () => {
+    render(<QRCodeColorsPicker />, {
+      wrapper: ({ children }) => <QRCodeProvider>{children}</QRCodeProvider>,
+    });
+
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  test("should warn when the contrast is low", async () => {
+    render(<QRCodeColorsPicker />, {
+      wrapper: ({ children }) => <QRCodeProvider>{children}</QRCodeProvider>,
+    });
+
+    await setHex("fg-color", "BBBBBB");
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "O contraste entre as cores está baixo.",
+    );
+  });
+
+  test("should warn when the colors are inverted", async () => {
+    render(<QRCodeColorsPicker />, {
+      wrapper: ({ children }) => <QRCodeProvider>{children}</QRCodeProvider>,
+    });
+
+    await setHex("bg-color", "000000");
+    await setHex("fg-color", "FFFFFF");
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "O fundo está mais escuro que o QR Code.",
+    );
+  });
 });
