@@ -1,6 +1,7 @@
 import { Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toPng } from "html-to-image";
+import { useQRCode } from "@/context/qrcode-context";
 
 function dataURLtoBlob(dataURL: string) {
   const byteString = atob(dataURL.split(",")[1]);
@@ -15,6 +16,8 @@ function dataURLtoBlob(dataURL: string) {
 }
 
 export const CopyButton = () => {
+  const { value } = useQRCode();
+
   const handleCopy = async () => {
     const el = document.getElementById("qrcode");
     if (!el) {
@@ -30,7 +33,7 @@ export const CopyButton = () => {
   };
 
   return (
-    <Button type="button" size="lg" onClick={handleCopy}>
+    <Button type="button" size="lg" onClick={handleCopy} disabled={!value}>
       <Copy />
       Copiar
     </Button>

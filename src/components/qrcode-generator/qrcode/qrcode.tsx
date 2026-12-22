@@ -1,6 +1,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import type { CSSProperties } from "react";
 import { useQRCode } from "@/context/qrcode-context";
+import { QRCodeErrorBoundary } from "./qrcode-error-boundary";
 
 export const QRCode = () => {
   const { foreground, background, frame: Frame, value } = useQRCode();
@@ -15,11 +16,18 @@ export const QRCode = () => {
       }
       className="flex flex-col items-center"
     >
-      <div id="qrcode">
-        <Frame>
-          <QRCodeSVG value={value} bgColor={background} fgColor={foreground} />
-        </Frame>
-      </div>
+      {/* key resets the boundary when the value changes */}
+      <QRCodeErrorBoundary key={value}>
+        <div id="qrcode">
+          <Frame>
+            <QRCodeSVG
+              value={value}
+              bgColor={background}
+              fgColor={foreground}
+            />
+          </Frame>
+        </div>
+      </QRCodeErrorBoundary>
     </div>
   );
 };
