@@ -12,12 +12,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg}"],
       },
-      includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
         name: "Gerador de QRCode",
         short_name: "QRCode",
         description:
-          "Crie e Personalize QR Codes em segundos. Gratuíto, sem limite de duração, sem pegadinhas.",
+          "Crie e Personalize QR Codes em segundos. Gratuito, sem limite de duração, sem pegadinhas.",
         theme_color: "#0075c4",
         icons: [
           {
@@ -29,6 +28,12 @@ export default defineConfig({
             src: "pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
+          },
+          {
+            src: "maskable-icon.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
       },

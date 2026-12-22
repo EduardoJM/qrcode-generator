@@ -19,7 +19,7 @@ describe("HomePage", () => {
       screen.queryByText("Crie e Personalize QR Codes em segundos"),
     ).toBeInTheDocument();
     expect(
-      screen.queryByText("Gratuíto, sem limite de duração, sem pegadinhas!"),
+      screen.queryByText("Gratuito, sem limite de duração, sem pegadinhas!"),
     ).toBeInTheDocument();
   });
 

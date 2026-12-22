@@ -23,7 +23,7 @@ function HomePage() {
               <br /> QR Codes em segundos
             </h1>
             <h2 className="text-center md:text-left text-white text-xl xl:text-2xl">
-              Gratuíto, sem limite de duração, sem pegadinhas!
+              Gratuito, sem limite de duração, sem pegadinhas!
             </h2>
           </div>
           <div className="flex flex-col items-end lg:pe-60">

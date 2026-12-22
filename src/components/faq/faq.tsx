@@ -8,7 +8,7 @@ const FaqItem = ({
 }: {
   icon: ReactNode;
   title: string;
-  description: string;
+  description: ReactNode;
 }) => {
   return (
     <div className="flex flex-col items-center">
@@ -32,8 +32,8 @@ export const Faq = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <FaqItem
             icon={<Wallet className="size-15" />}
-            title="Gratuíto"
-            description="Todo o serviço nesse site é gratuíto e sempre será."
+            title="Gratuito"
+            description="Todo o serviço nesse site é gratuito e sempre será."
           />
 
           <FaqItem
@@ -45,7 +45,20 @@ export const Faq = () => {
           <FaqItem
             icon={<GitGraph className="size-15" />}
             title="Código aberto"
-            description="O código-fonte desse site é aberto e disponível no GitHub."
+            description={
+              <>
+                O código-fonte desse site é aberto e disponível no{" "}
+                <a
+                  className="underline"
+                  href="https://github.com/EduardoJM/qrcode-generator"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+                .
+              </>
+            }
           />
         </div>
       </div>
