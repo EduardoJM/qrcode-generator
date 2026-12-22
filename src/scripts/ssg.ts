@@ -7,6 +7,7 @@ import { createServer } from "vite";
 import { injectPage } from "./inject-page";
 
 const vite = await createServer({
+  mode: "production",
   server: { middlewareMode: true },
   appType: "custom",
 });
