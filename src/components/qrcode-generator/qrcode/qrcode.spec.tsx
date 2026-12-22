@@ -30,4 +30,18 @@ describe("QRCode", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(document.getElementById("qrcode")).toBeInTheDocument();
   });
+
+  test("should render the QR Code with a 4-module quiet zone", () => {
+    renderGenerator();
+
+    fireEvent.change(screen.getByLabelText("Link do Site / Texto do QRCode"), {
+      target: { value: "hi" },
+    });
+
+    // version 1 has 21 modules, plus 4 modules of margin on each side
+    expect(document.querySelector("#qrcode svg")).toHaveAttribute(
+      "viewBox",
+      "0 0 29 29",
+    );
+  });
 });
