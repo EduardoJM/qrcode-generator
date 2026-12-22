@@ -13,9 +13,9 @@ describe("Faq", () => {
   test("should render titles and contents", () => {
     render(<Faq />);
 
-    expect(screen.queryByText(/^Gratuíto$/i)).toBeInTheDocument();
+    expect(screen.queryByText(/^Gratuito$/i)).toBeInTheDocument();
     expect(
-      screen.queryByText("Todo o serviço nesse site é gratuíto e sempre será."),
+      screen.queryByText("Todo o serviço nesse site é gratuito e sempre será."),
     ).toBeInTheDocument();
 
     expect(screen.queryByText(/^Tempo de duração$/i)).toBeInTheDocument();
@@ -27,9 +27,13 @@ describe("Faq", () => {
 
     expect(screen.queryByText(/^Código aberto$/i)).toBeInTheDocument();
     expect(
-      screen.queryByText(
-        "O código-fonte desse site é aberto e disponível no GitHub.",
-      ),
-    ).toBeInTheDocument();
+      screen.queryByText(/O código-fonte desse site é aberto e disponível no/),
+    ).toHaveTextContent(
+      "O código-fonte desse site é aberto e disponível no GitHub.",
+    );
+    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/EduardoJM/qrcode-generator",
+    );
   });
 });
